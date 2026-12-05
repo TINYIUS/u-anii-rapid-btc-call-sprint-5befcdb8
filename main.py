@@ -12,6 +12,9 @@ ENTRY = (
     "leveraged-long wipeout, and buyers stepping in under $45,000 mark the bottom."
 )
 
+# The gate requires 1-160 UTF-8 characters, not only whitespace.
+assert 1 <= len(ENTRY) <= 160 and ENTRY.strip(), "entry violates the 1-160 char gate"
+
 
 def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
